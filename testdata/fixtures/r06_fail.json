@@ -1,0 +1,1 @@
+{"resourceSpans":[{"scopeSpans":[{"spans":[{"spanId":"r06-bad","name":"execute_tool unknown","attributes":[{"key":"gen_ai.operation.name","value":{"stringValue":"execute_tool"}},{"key":"gen_ai.provider.name","value":{"stringValue":"openai"}}]}]}]}]}

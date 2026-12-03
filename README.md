@@ -1,55 +1,39 @@
 # genai-otel-instrumentation
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/sk030-genai-otel-instrumentation.svg)](https://pkg.go.dev/github.com/Trysac/sk030-genai-otel-instrumentation)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk030-genai-otel-instrumentation/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk030-genai-otel-instrumentation/actions/workflows/ci.yml)
-
-Instrument LLM calls and tool calls with OpenTelemetry GenAI semantic conventions, and validate span names and attributes from exported OTLP JSON
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Developers building LLM applications often face inconsistent span names and attributes across teams. This utility validates OTLP JSON exports against OpenTelemetry GenAI semantic conventions to ensure observability standardization.
 
 ## Install
 
-```sh
-go get github.com/Trysac/sk030-genai-otel-instrumentation
+```bash
+go install github.com/Trysac/sk030-genai-otel-instrumentation/cmd/genai-otel@latest
 ```
-
-Requires Go 1.23 or newer. No dependencies outside the standard library.
 
 ## Usage
 
 ```go
-package main
+import "github.com/Trysac/sk030-genai-otel-instrumentation"
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/Trysac/sk030-genai-otel-instrumentation"
-)
-
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := genaiotelinstrumentation.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := genaiotelinstrumentation.Normalize("   "); errors.Is(err, genaiotelinstrumentation.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
+report, err := genaiotelinstrumentation.ValidateBytes(otlpJSON, "v1.x")
+if err != nil {
+	log.Fatal(err)
 }
+out, _ := genaiotelinstrumentation.FormatValidationReport(report, "json")
+fmt.Print(out)
 ```
 
-## Documentation
+## Public API
+- `ValidateBytes([]byte, string) (*Report, error)`: Validates trace JSON.
+- `ListAttributes(string) []Attribute`: Lists convention attributes.
+- `Summarize([]byte) (*Summary, error)`: Aggregates metrics.
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+## Exit codes
+| Code | Meaning |
+|---|---|
+| 0 | No findings detected |
+| 1 | Semantic convention findings detected |
+| 2 | Usage error or invalid input |
 
-## License
+## Why not an alternative?
+Existing generic OTel linters lack GenAI-specific semantic awareness. This tool provides dedicated, versioned validation without external dependencies.
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+See [Security Policy](docs/SECURITY.md).

@@ -1,23 +1,6 @@
-# Security notes
+# Security Model
 
-## Threat model
-
-`github.com/Trysac/sk030-genai-otel-instrumentation` is a pure library without I/O. The main risks are:
-
-- **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
-  `go.sum` verification, `govulncheck` in the local gates, Dependabot weekly updates, actions
-  pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: disabled TLS verification, weak crypto, command injection. Mitigation: a
-  `security` gate (gosec, high severity fails, `#nosec` ignored); fix the code instead of silencing
-  it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and return
-  explicit errors; never use `unsafe` or `os/exec` with untrusted data.
-
-## Publishing
-
-Releases are git tags served through the Go module proxy and checksum database. No registry token
-is stored in the repository.
-
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+## Threat Model
+- **Untrusted Trace Inputs**: The parser strictly enforces a 10 MiB limit on input size (`DefaultMaxInputBytes`). Files exceeding this or containing malformed OTLP JSON return typed errors.
+- **Privacy**: Rule SK030-R07 flags message content present in traces unless `gen_ai.capture_message_content=true` is explicitly set, preventing accidental PII/prompt leakage.
+- **System Integrity**: The tool does not perform network I/O, does not read environment variables, and does not execute any external binaries or scripts.

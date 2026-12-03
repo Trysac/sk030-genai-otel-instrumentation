@@ -1,0 +1,1 @@
+{"resourceSpans":[{"scopeSpans":[{"spans":[{"spanId":"r03-bad","name":"llm_completion_request","attributes":[{"key":"gen_ai.operation.name","value":{"stringValue":"chat"}},{"key":"gen_ai.provider.name","value":{"stringValue":"gcp.gemini"}},{"key":"gen_ai.request.model","value":{"stringValue":"gemini-1.5-pro"}}]}]}]}]}
