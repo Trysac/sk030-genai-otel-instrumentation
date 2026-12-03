@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added OpenTelemetry GenAI semantic conventions validator (`SK030-R01`..`SK030-R07`), `genai-otel` CLI (`validate`, `list-attrs`, `summarize`), and Lite/Pro agent skill bundles.
 - Initial project structure from the factory utility template.
