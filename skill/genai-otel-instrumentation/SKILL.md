@@ -1,6 +1,8 @@
 ---
 name: genai-otel-instrumentation
 description: "Instrument LLM calls and tool calls with OpenTelemetry GenAI semantic conventions, and validate span names and attributes from exported OTLP JSON."
+metadata:
+  version: "1.0.0"
 ---
 
 # GenAI OpenTelemetry Instrumentation (Lite)
@@ -14,6 +16,14 @@ Activate this skill when the user asks to:
 - "Add spans for tool calls"
 - "Do my attributes comply with GenAI semantic conventions?"
 - "Validate this OTLP export"
+
+## When NOT to use
+
+- Cost analysis of LLM usage: use llm-finops on exported usage logs.
+- Setting up the collector, backend or dashboards: the skill covers span names and attributes, not observability infrastructure.
+- Personal data in prompts captured in spans: review logging of sensitive fields with pii-in-logs-review.
+- Evaluating answer quality: instrumentation shows what happened; use skill-evals or agent-trajectory-evals to judge it.
+- Live validation against a running service: the checker reads exported OTLP JSON only.
 
 ## Agent Workflow
 
