@@ -1,6 +1,6 @@
 ---
 name: genai-otel-instrumentation
-description: "Instrument LLM calls and tool calls with OpenTelemetry GenAI semantic conventions, and validate span names and attributes from exported OTLP JSON."
+description: "Instrument LLM and tool calls with OpenTelemetry GenAI semantic conventions and validate exported OTLP JSON. Use when adding tracing to an LLM app or checking span names and attributes."
 metadata:
   version: "1.0.0"
 ---
@@ -40,7 +40,7 @@ Activate this skill when the user asks to:
 The Lite skill includes a standalone POSIX script that requires no compiled binary:
 
 ```sh
-sh skill/genai-otel-instrumentation/scripts/check-attrs.sh path/to/otlp-export.json
+sh scripts/check-attrs.sh path/to/otlp-export.json
 ```
 
 ### Output Format and Exit Codes

@@ -8,6 +8,18 @@ Developers building LLM applications often face inconsistent span names and attr
 go install github.com/Trysac/sk030-genai-otel-instrumentation/cmd/genai-otel@latest
 ```
 
+## Use it in an agent
+
+The skill is the folder `skill/genai-otel-instrumentation/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk030-genai-otel-instrumentation.git
+mkdir -p ~/.claude/skills
+cp -r sk030-genai-otel-instrumentation/skill/genai-otel-instrumentation ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Instrument my LLM calls with OpenTelemetry.") or call it by name: `/genai-otel-instrumentation`.
+
 ## Usage
 
 ```go
